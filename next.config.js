@@ -19,6 +19,8 @@ module.exports = {
       { source: "/lab", destination: "/process", permanent: true },
       { source: "/concepts", destination: "/process", permanent: true },
       { source: "/thanks", destination: "/contact", permanent: true },
+      // Clients that ask for /favicon.ico without reading the icon link get the same mark (app/icon.svg).
+      { source: "/favicon.ico", destination: "/icon.svg", permanent: false },
     ];
   },
   async headers() {
