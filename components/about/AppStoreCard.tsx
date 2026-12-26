@@ -16,7 +16,7 @@ export function AppStoreCard() {
         {apps.map((app) => (
           <li key={app.name} className="badge-row" style={{ gap: 14 }}>
             <Image src={app.icon} alt="" width={40} height={40} className="icon" style={{ width: 40, height: 40, borderRadius: 9 }} />
-            <div style={{ minWidth: 0 }}>
+            <div style={{ minWidth: 0, flex: "1 1 0" }}>
               <a className="text-link" href={app.href} rel="noopener" style={{ fontWeight: 600, display: "inline-block", padding: "3px 0" }}>{app.name}</a>
               <div className="mono" style={{ fontSize: 15, color: "var(--text-mid)" }}>{app.meta}</div>
             </div>
