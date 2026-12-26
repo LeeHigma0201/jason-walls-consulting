@@ -137,7 +137,7 @@ export const faqSchema = () => ({
   })),
 });
 
-// Both apps verified via the iTunes lookup API on 2026-10-21.
+// Both apps verified via the iTunes lookup API on 2026-12-26 (ChargeRight 4.0.1, BendRight 1.2).
 const chargerightApp = () => ({
   "@type": "MobileApplication",
   name: "ChargeRight",
@@ -154,7 +154,7 @@ const bendrightApp = () => ({
   name: "BendRight",
   operatingSystem: "iOS",
   applicationCategory: "UtilitiesApplication",
-  softwareVersion: "1.1",
+  softwareVersion: "1.2",
   url: STORE.bendright,
   author: { "@id": PERSON_ID },
   offers: { "@type": "Offer", price: "6.99", priceCurrency: "USD" },
@@ -255,7 +255,7 @@ export const processJsonLd = (steps: { name: string; text: string }[]) => ({
 export const aboutJsonLd = () => ({
   "@context": CTX,
   ...page("ProfilePage", "/about", "About Jason Walls"),
-  dateModified: "2026-10-22",
+  dateModified: "2026-12-26",
   mainEntity: { "@id": PERSON_ID },
 });
 

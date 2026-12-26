@@ -6,6 +6,7 @@ const DATES: { wk: string; title: string }[] = [
   { wk: "2026-07-18", title: "ChargeRight web redesign live at evchargeright.com" },
   { wk: "2026-07-26", title: "Talk at Evolve KY, “Do you really need a panel upgrade?”" },
   { wk: "2026-10-01", title: "Four Claude Code mods go public" },
+  { wk: "2026-10-28", title: "BendRight 1.2 released" },
 ];
 
 const MONTHS = [

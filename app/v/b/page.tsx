@@ -7,7 +7,7 @@ import { SITE } from "@/lib/site";
 // Direction B — "Scoreboard". Research: DESIGN-RESEARCH.md §4.
 const BOARD = [
   { name: "ChargeRight", what: "Web app that sells an NEC load-calc report, plus iOS 4.0.1. Takes payments.", href: STORE.chargerightWeb, state: "live", dot: "" },
-  { name: "BendRight", what: "Conduit-bending calculator, iOS 1.1, $6.99. ARKit measure in the latest build.", href: STORE.bendright, state: "live", dot: "" },
+  { name: "BendRight", what: "Conduit-bending calculator, iOS 1.2, $6.99. ARKit measure built in.", href: STORE.bendright, state: "live", dot: "" },
   { name: "ZombieWells", what: "Public-interest map of abandoned Permian wells, built with a Texas attorney.", href: STORE.zombiewells, state: "live", dot: "" },
   { name: "Evolve KY talk deck", what: "A conference talk as a site. Built the week before the talk.", href: "https://evolve-deck.vercel.app", state: "live", dot: "" },
   { name: "InspectRight", what: "Panel-photo analysis for home inspectors. Working, not launched.", href: "/work#inspectright", state: "web beta", dot: "beta" },

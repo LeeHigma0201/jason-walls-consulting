@@ -66,6 +66,8 @@ Fields (excluded, see §5).
   Capacitor 8, Swift/ARKit (`~/dev/bendright/package.json`, `~/dev/wiki/projects/bendright.md`).
 - App Store id 6779847124, $6.99, release 2026-07-15, **version 1.1 live** (iTunes lookup, 2026-10-21):
   https://apps.apple.com/us/app/bendright/id6779847124 . Privacy page https://bendright.vercel.app (200).
+- Recheck 2026-12-26 (iTunes lookup API): **version 1.2 live since 2026-10-28**, still $6.99; ChargeRight still free, v4.0.1
+  (current version dated 2026-10-03). The site says "version 1.2" from this date.
 - Promo videos posted 2026-10-01: https://youtu.be/-Zz9P2HD4UQ and https://youtube.com/shorts/WOahngN0QKg.
 - History: 2026-07-16 → 2026-10-01, 13 commits. Tests: `tests/bendMath.test.mjs` (wiki says 16 pass).
 - Allowed claims in repo: "Built by an electrician", "Electrician made". No sales numbers recorded.

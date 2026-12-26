@@ -5,12 +5,12 @@ import { SITE } from "@/lib/site";
 // lastModified is the date each page's source last changed (git log on its page.tsx). Update a
 // route's date when its content changes; no changeFrequency or priority, since neither is a fact.
 const ROUTES: [string, string][] = [
-  ["/", "2026-10-22"],
+  ["/", "2026-12-26"],
   ["/services", "2026-10-22"],
-  ["/work", "2026-10-22"],
+  ["/work", "2026-12-26"],
   ["/contact", "2026-10-22"],
   ["/process", "2026-10-22"],
-  ["/about", "2026-10-22"],
+  ["/about", "2026-12-26"],
   ["/faq", "2026-10-22"],
 ];
 
