@@ -9,16 +9,21 @@ import { payLink } from "@/lib/payments";
 export function Packages({ offers }: { offers: OfferTier[] }) {
   const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    let timer = 0;
     const open = () => {
       const el = location.hash.length > 1 ? box.current?.querySelector<HTMLDetailsElement>(`[id="${CSS.escape(location.hash.slice(1))}"]`) : null;
-      if (el) { el.open = true; el.scrollIntoView({ block: "start" }); }
+      if (!el) return;
+      el.open = true;
+      // The router does its own scroll for the hash and cancels a smooth one, so go last and go at once.
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => el.scrollIntoView({ block: "start", behavior: "instant" }), 300);
     };
     // A second tap on the same link changes no hash, so listen for the tap as well.
     const tap = (e: MouseEvent) => { if ((e.target as Element | null)?.closest?.('a[href*="/services#"]')) window.setTimeout(open, 60); };
     open();
     window.addEventListener("hashchange", open);
     document.addEventListener("click", tap);
-    return () => { window.removeEventListener("hashchange", open); document.removeEventListener("click", tap); };
+    return () => { window.clearTimeout(timer); window.removeEventListener("hashchange", open); document.removeEventListener("click", tap); };
   }, []);
   return (
     <div className="faqs" ref={box}>

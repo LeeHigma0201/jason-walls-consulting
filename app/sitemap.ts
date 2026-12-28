@@ -8,11 +8,11 @@ const ROUTES: [string, string][] = [
   ["/", "2026-12-28"],
   ["/check", "2026-12-28"],
   ["/services", "2026-12-28"],
-  ["/work", "2026-12-26"],
+  ["/work", "2026-12-28"],
   ["/contact", "2026-12-28"],
-  ["/process", "2026-10-22"],
-  ["/about", "2026-12-26"],
-  ["/faq", "2026-10-22"],
+  ["/process", "2026-12-28"],
+  ["/about", "2026-12-28"],
+  ["/faq", "2026-12-28"],
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
