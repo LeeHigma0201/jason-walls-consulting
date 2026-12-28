@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ContactForm } from "@/components/ContactForm";
 import { JsonLd, breadcrumb, contactJsonLd } from "@/lib/schema";
 import { SITE } from "@/lib/site";
-import { A } from "@/lib/assets";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -17,28 +15,12 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
   return (
     <>
       <JsonLd data={[contactJsonLd(), breadcrumb([{ name: "Home", path: "/" }, { name: "Contact", path: "/contact" }])]} />
-      <style>{`
-        .contact-avatar { position: relative; flex: none; width: 80px; height: 80px; border-radius: 50%; overflow: hidden; }
-        @media (max-width: 559px) { .contact-avatar { width: 56px; height: 56px; } }
-      `}</style>
       <section className="section ph" style={{ paddingTop: 40 }}>
         <div className="wrap">
           <div className="split">
             <div className="span-7">
               <p className="kicker">Contact</p>
-              <div style={{ display: "flex", alignItems: "center", gap: 14, margin: "12px 0 0" }}>
-                <div className="contact-avatar">
-                  <Image
-                    src={A.hardhat}
-                    alt="Jason Walls in sunglasses and a gray hoodie under a hard hat covered in stickers"
-                    width={160}
-                    height={213}
-                    sizes="160px"
-                    style={{ position: "absolute", width: "190.5%", height: "auto", maxWidth: "none", left: "-35.7%", top: "-81%" }}
-                  />
-                </div>
-                <h1 className="display h1" style={{ margin: 0 }}>Tell me about the job.</h1>
-              </div>
+              <h1 className="display h1" style={{ margin: "12px 0 0" }}>Tell me about the job.</h1>
               <p className="lede" style={{ margin: "16px 0 24px" }}>
                 Write a few lines and pick the package closest to it, or say you aren’t sure. I read every message myself.
               </p>
