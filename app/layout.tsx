@@ -23,7 +23,12 @@ export const metadata: Metadata = {
   // No title/description here on purpose: Next fills og/twitter title and description from each page's own
   // title and description, so a shared /services link previews as Prices, not as the home page.
   // Canonical is set per page (the home page sets "/"), so pages without one do not claim "/".
-  openGraph: { type: "website", siteName: SITE.name, locale: "en_US" },
+  // The still is app/opengraph-image.png. Apple Messages plays the video; its first frame is the still.
+  // Next does not make this address absolute, so it is spelled out. Phones keep an old video by its address, so give a new one a new file name.
+  openGraph: {
+    type: "website", siteName: SITE.name, locale: "en_US",
+    videos: [{ url: `${SITE.url}/og/dots-1.mp4`, type: "video/mp4", width: 1200, height: 630 }],
+  },
   twitter: { card: "summary_large_image", creator: "@walls_jason1" },
   robots: { index: true, follow: true },
 };
