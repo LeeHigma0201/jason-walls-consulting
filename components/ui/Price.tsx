@@ -1,7 +1,7 @@
 import { PRICING_STATUS, PROPOSED_NOTE, type OfferTier } from "@/lib/offers";
 
 // Every figure from lib/offers.ts renders through here, so the "proposed · awaiting approval" marker
-// can never be left off. Never type a dollar figure in JSX. Store prices ($6.99, free) are live facts
+// can never be left off while prices are proposed. Never type a dollar figure in JSX. Store prices ($6.99, free) are live facts
 // and do not use this. Server component. The {" "} text nodes are invisible in the flex/block layout but
 // keep textContent readable for crawlers and screen readers ("from $12,000 / mo proposed · awaiting approval").
 export function Price({ o, size = "md" }: { o: OfferTier; size?: "md" | "lg" }) {

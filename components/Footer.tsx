@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { FOOTER_NAV, SITE } from "@/lib/site";
-import { PROPOSED_NOTE } from "@/lib/offers";
+import { PRICING_STATUS, PROPOSED_NOTE } from "@/lib/offers";
 
 export function Footer() {
   const elsewhere: { href: string; label: string; external?: boolean; rel?: string }[] = [
@@ -41,7 +41,7 @@ export function Footer() {
           </div>
         </div>
         <div style={{ display: "grid", gap: 6 }}>
-          <p className="mono" style={{ margin: 0, fontSize: 15, color: "var(--text-mid)" }}>Prices on this site are {PROPOSED_NOTE}.</p>
+          {PRICING_STATUS === "proposed" && <p className="mono" style={{ margin: 0, fontSize: 15, color: "var(--text-mid)" }}>Prices on this site are {PROPOSED_NOTE}.</p>}
           <p className="mono" style={{ margin: 0, fontSize: 15, color: "var(--text-mid)" }}>© {new Date().getFullYear()} Jason Walls</p>
         </div>
       </div>

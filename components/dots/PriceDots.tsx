@@ -5,10 +5,11 @@ import { OFFERS, PRICING_STATUS, PROPOSED_NOTE, type OfferTier } from "@/lib/off
 
 // Packages as circles: the area of each circle is its price. Figures come from lib/offers.ts only.
 // x and y are the circle's center in percent of the board; the board is 390 by 480 units.
+// A new price changes a circle's size, so check on a phone that no two circles touch.
 const PLACE: Record<string, { name: string; x: number; y: number; color: string }> = {
   "mvp": { name: "Web app", x: 130, y: 122, color: "coral" },
-  "ios-app": { name: "iPhone app", x: 270, y: 308, color: "mint" },
-  "business-on-claude": { name: "Claude setup", x: 84, y: 318, color: "yellow" },
+  "ios-app": { name: "iPhone app", x: 280, y: 308, color: "mint" },
+  "business-on-claude": { name: "Claude setup", x: 86, y: 322, color: "yellow" },
   "launch-site": { name: "Website", x: 313, y: 118, color: "blue" },
   "care": { name: "Care Plan", x: 88, y: 440, color: "white" },
 };
@@ -33,7 +34,7 @@ export function PriceDots({ heading: H = "h2" }: { heading?: "h1" | "h2" }) {
               return (
                 <button
                   key={o.id} type="button" aria-pressed={o.id === id} onClick={() => setId(o.id)}
-                  aria-label={`${o.name}, ${o.priceLabel}, ${PRICING_STATUS === "proposed" ? PROPOSED_NOTE : ""}`}
+                  aria-label={`${o.name}, ${o.priceLabel}${PRICING_STATUS === "proposed" ? `, ${PROPOSED_NOTE}` : ""}`}
                   className={`pdot pdot-${p.color}`}
                   style={{ left: cq(p.x - d / 2), top: cq(p.y - d / 2), width: cq(d), height: cq(d), fontSize: cq(d / 4.1) }}
                 >

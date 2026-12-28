@@ -3,7 +3,7 @@ import { Packages } from "@/components/dots/Packages";
 import { PriceDots } from "@/components/dots/PriceDots";
 import { Closing } from "@/components/dots/Closing";
 import { FixesFact, PaymentFacts } from "@/components/services/ServiceFacts";
-import { ONE_TIME_OFFERS, OFFERS, PROPOSED_NOTE } from "@/lib/offers";
+import { ONE_TIME_OFFERS, OFFERS, PRICING_STATUS, PROPOSED_NOTE } from "@/lib/offers";
 import { JsonLd, breadcrumb, servicesJsonLd } from "@/lib/schema";
 
 // Lowest one-time price, read from OFFERS at render time (never typed here).
@@ -12,7 +12,7 @@ const lowestLabel = `$${lowest.toLocaleString("en-US")}`;
 
 export const metadata: Metadata = {
   title: "Prices: sites, AI workflows, MVPs, iOS apps",
-  description: `Fixed-price packages from ${lowestLabel} for trades and small shops. Prices are ${PROPOSED_NOTE}.`,
+  description: `Fixed-price packages from ${lowestLabel} for trades and small shops.${PRICING_STATUS === "proposed" ? ` Prices are ${PROPOSED_NOTE}.` : ""}`,
   alternates: { canonical: "/services" },
 };
 
