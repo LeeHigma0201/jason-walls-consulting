@@ -35,3 +35,10 @@ export function parseDraft(raw: string | null): Draft | null {
     return { start: typeof d.start === "string" ? d.start : "", message: d.message, email: typeof d.email === "string" ? d.email : "" };
   } catch { return null; }
 }
+
+// What the visit counter gets after a real send: the package and the link tags, never what the visitor typed.
+// The tags go on the event because Vercel shows them for page views only with a paid add-on.
+export function sentEvent(pkg: string, utm: Record<string, unknown> | null): Record<string, string> {
+  const tag = (k: string) => String(utm?.[k] ?? "").slice(0, 80);
+  return { package: pkg || "none", source: tag("utm_source") || tag("ref") || "none", campaign: tag("utm_campaign") || "none", content: tag("utm_content") || "none" };
+}

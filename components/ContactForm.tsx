@@ -1,7 +1,8 @@
 "use client";
+import { track } from "@vercel/analytics";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { CopyButton } from "@/components/CopyButton";
-import { MAILTO_MAX, mailtoHref, parseDraft, restoreMessage } from "@/lib/contact-mail";
+import { MAILTO_MAX, mailtoHref, parseDraft, restoreMessage, sentEvent } from "@/lib/contact-mail";
 import { OFFERS } from "@/lib/offers";
 import { SITE } from "@/lib/site";
 
@@ -97,6 +98,8 @@ export function ContactForm({ initialPackage = "", initialSite = "", canSend }: 
       if (!res.ok || !data.ok) { setState("error"); return; }
       try { sessionStorage.removeItem(DRAFT_KEY); } catch { /* nothing was stored */ }
       setState("sent");
+      // Its own try: a counter that fails must never tell someone their sent message did not send.
+      try { track("contact_sent", sentEvent(chosen?.id ?? "", utm)); } catch { /* not counted */ }
     } catch { setState("error"); }
   }
 

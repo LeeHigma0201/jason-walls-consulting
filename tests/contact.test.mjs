@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { mailTransport, mailtoHref, parseDraft, restoreMessage } from "../lib/contact-mail.ts";
+import { mailTransport, mailtoHref, parseDraft, restoreMessage, sentEvent } from "../lib/contact-mail.ts";
 
 test("no mail service means the form cannot send", () => {
   assert.equal(mailTransport({}, "me@example.test"), null);
@@ -34,4 +34,13 @@ test("a draft follows the visitor to another package without losing words", () =
 test("broken stored drafts are ignored", () => {
   for (const raw of [null, "", "{", "null", "{\"message\":3}"]) assert.equal(parseDraft(raw), null);
   assert.deepEqual(parseDraft('{"message":"hi"}'), { start: "", message: "hi", email: "" });
+});
+
+test("a sent form is counted with its source and nothing the visitor typed", () => {
+  assert.deepEqual(sentEvent("launch-site", { utm_source: "linkedin", utm_campaign: "week_dec28", utm_content: "video", email: "me@example.test" }),
+    { package: "launch-site", source: "linkedin", campaign: "week_dec28", content: "video" });
+  assert.deepEqual(sentEvent("", {}), { package: "none", source: "none", campaign: "none", content: "none" });
+  assert.deepEqual(sentEvent("", null), sentEvent("", {}), "broken stored tags still count");
+  assert.equal(sentEvent("", { ref: "x" }).source, "x");
+  assert.equal(sentEvent("", { utm_source: "a".repeat(500) }).source.length, 80);
 });
