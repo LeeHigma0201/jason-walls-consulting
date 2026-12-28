@@ -1,9 +1,9 @@
 // Contact form handler. Sends through Gmail SMTP when GMAIL_USER and GMAIL_APP_PASSWORD are set
 // (a Google app password on the existing account, no new service), else through Resend when
-// RESEND_API_KEY is set; otherwise tells the browser to fall back to a prefilled mailto so no lead
-// is lost. Refusals log a status and a reason only; nothing the visitor typed is logged or stored.
+// RESEND_API_KEY is set. With neither, /contact offers the visitor's own mail app and does not post here. Refusals log a status and a reason only; nothing the visitor typed is logged or stored.
 
 import nodemailer from "nodemailer";
+import { mailTransport } from "@/lib/contact-mail";
 import { ipOf, rateLimit } from "@/lib/rate-limit";
 import { SITE } from "@/lib/site";
 
@@ -58,12 +58,8 @@ export async function POST(req: Request) {
     return refuse(400, "email and message are required");
   }
 
-  const gmailUser = process.env.GMAIL_USER;
-  const gmailPass = process.env.GMAIL_APP_PASSWORD;
-  const resendKey = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO || gmailUser || SITE.email;
-  const transport = gmailUser && gmailPass ? "gmail" : resendKey ? "resend" : null;
-  if (!transport || !to) return refuse(503, "no mail transport configured", { fallback: "mailto" });
+  const transport = mailTransport(process.env, SITE.email);
+  if (!transport) return refuse(503, "no mail transport configured", { fallback: "mailto" });
 
   const pkg = clean(body.pkg, 60) || "not sure yet";
   const utm = Object.entries(body.utm ?? {}).map(([k, v]) => `${clean(k, 40)}=${clean(v, 200)}`).join("  ");
@@ -77,13 +73,13 @@ export async function POST(req: Request) {
     `Page: ${clean(body.page, 500)}`,
     utm ? `UTM: ${utm}` : "",
   ].join("\n").trim();
-  const mail: Mail = { to, replyTo: email, subject: `Project: ${pkg}, from ${name || email}`, text };
+  const mail: Mail = { to: transport.to, replyTo: email, subject: `Project: ${pkg}, from ${name || email}`, text };
 
   try {
-    if (transport === "gmail") await sendGmail(gmailUser!, gmailPass!, mail);
-    else await sendResend(resendKey!, mail);
+    if (transport.kind === "gmail") await sendGmail(process.env.GMAIL_USER!, process.env.GMAIL_APP_PASSWORD!, mail);
+    else await sendResend(process.env.RESEND_API_KEY!, mail);
   } catch (err) {
-    console.error("[/api/contact] provider error", transport, err instanceof Error ? err.message : err);
+    console.error("[/api/contact] provider error", transport.kind, err instanceof Error ? err.message : err);
     return Response.json({ ok: false, fallback: "mailto" }, { status: 502 });
   }
   return Response.json({ ok: true });

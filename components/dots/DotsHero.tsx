@@ -63,21 +63,25 @@ export function DotsHero() {
         </div>
       </div>
       <div className="dh-copy">
-        {PROOF.map((p, i) => {
-          const H = i === 0 ? "h1" : "h2";
-          return (
+        <div aria-live="polite">
+          {PROOF.map((p) => (
             <div key={p.id} hidden={p.id !== id}>
-              <H className="dots-h">{p.line1} <br />{p.line2}</H>
+              <p className="dots-h">{p.line1} <br />{p.line2}</p>
               <p className="dh-cap">{p.caption} <span>{p.source}</span></p>
             </div>
-          );
-        })}
+          ))}
+        </div>
         <div className="dh-tabs" role="group" aria-label="Pick a number">
           {PROOF.map((p) => (
             <button key={p.id} type="button" aria-pressed={p.id === id} onClick={() => pick(p.id)}>{p.tab}</button>
           ))}
         </div>
-        <Link href="/check" className="dots-btn">Check your site</Link>
+        {/* The page's one h1. It stays put while the numbers above it change. */}
+        <h1 className="dh-offer">I set up AI to do your shop’s paperwork, or build the tool you need.</h1>
+        <div className="dh-go">
+          <Link href="/contact" className="dots-btn">Tell me the job</Link>
+          <Link href="/check" className="dots-btn dots-btn-line">Check your site</Link>
+        </div>
       </div>
     </section>
   );

@@ -18,7 +18,7 @@ export const SITE = {
   appStoreDeveloper: "https://apps.apple.com/us/developer/jason-lloyd-walls/id1855640312",
 };
 
-// Top bar order at 820px and up; phones show Prices, and the footer carries every page. The label is "Prices"; the route stays /services.
+// Top bar order at 820px and up. Phones open the same list, plus NAV_MORE, from the Menu button. The label is "Prices"; the route stays /services.
 export const NAV = [
   { href: "/services", label: "Prices" },
   { href: "/work", label: "Work" },
@@ -27,6 +27,12 @@ export const NAV = [
 ] as const;
 
 export const NAV_CTA = { href: "/contact", label: "Tell me the job" } as const;
+
+// Phone menu only: pages the wide top bar has no room for.
+export const NAV_MORE = [
+  { href: "/check", label: "Free site check" },
+  { href: "/faq", label: "FAQ" },
+] as const;
 
 // Footer column 2.
 export const FOOTER_NAV = [
