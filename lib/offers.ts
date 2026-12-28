@@ -1,9 +1,10 @@
 // Single source of truth for packages and prices. See OFFER.md for the research.
-// PRICING_STATUS is "proposed" until Jason approves the numbers; the site shows a marker while so.
+// PRICING_STATUS "proposed" shows a marker beside every price; "approved" removes it. Only Jason approves prices.
+// public/llms.txt is a plain file and can't read this, so change it in the same commit (tests/prices.test.mjs checks).
 
-export const PRICING_STATUS: "proposed" | "approved" = "proposed";
+export const PRICING_STATUS = "approved" as "proposed" | "approved";
 
-// The marker text shown with every price. Same wording in strings that contain a price: "(" + PROPOSED_NOTE + ")".
+// The marker text shown with every price while PRICING_STATUS is "proposed". Same wording in strings that contain a price: "(" + PROPOSED_NOTE + ")".
 export const PROPOSED_NOTE = "proposed · awaiting approval";
 
 export type OfferTier = {

@@ -33,7 +33,7 @@ export function PriceDots({ heading: H = "h2" }: { heading?: "h1" | "h2" }) {
               return (
                 <button
                   key={o.id} type="button" aria-pressed={o.id === id} onClick={() => setId(o.id)}
-                  aria-label={`${o.name}, ${o.priceLabel}, ${PRICING_STATUS === "proposed" ? PROPOSED_NOTE : ""}`}
+                  aria-label={`${o.name}, ${o.priceLabel}${PRICING_STATUS === "proposed" ? `, ${PROPOSED_NOTE}` : ""}`}
                   className={`pdot pdot-${p.color}`}
                   style={{ left: cq(p.x - d / 2), top: cq(p.y - d / 2), width: cq(d), height: cq(d), fontSize: cq(d / 4.1) }}
                 >

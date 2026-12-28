@@ -1,7 +1,7 @@
 // JSON-LD for search engines and AI answer engines. Facts trace to PORTFOLIO-EVIDENCE.md.
-// Every price comes from lib/offers.ts and every description that contains one carries PROPOSED_NOTE.
+// Every price comes from lib/offers.ts and every description that contains one carries PROPOSED_NOTE while prices are proposed.
 import { SITE } from "./site";
-import { OFFERS, PROPOSED_NOTE, type OfferTier } from "./offers";
+import { OFFERS, PRICING_STATUS, PROPOSED_NOTE, type OfferTier } from "./offers";
 import { FAQ } from "./faq";
 import { A } from "./assets";
 
@@ -63,13 +63,13 @@ export const websiteSchema = () => ({
 });
 
 // One Offer per package. Fixed prices use `price`; "from" prices use a minPrice specification;
-// the Care Plan and Extra Day are unit prices. The description always carries the proposed marker.
+// the Care Plan and Extra Day are unit prices. The description carries the marker while prices are proposed.
 function offerSchema(o: OfferTier) {
   const base = {
     "@type": "Offer",
     "@id": SITE.url + "/services#" + o.id + "-offer",
     name: o.name,
-    description: `${o.short} Price is ${PROPOSED_NOTE}.`,
+    description: PRICING_STATUS === "proposed" ? `${o.short} Price is ${PROPOSED_NOTE}.` : o.short,
     url: SITE.url + "/services#" + o.id,
     priceCurrency: "USD",
   };
@@ -197,7 +197,7 @@ export const servicesJsonLd = (offers: OfferTier[]) => ({
   "@graph": [
     {
       ...page("WebPage", "/services", "Prices"),
-      description: `Fixed-price packages. Every price is proposed and awaiting approval (${PROPOSED_NOTE}).`,
+      description: PRICING_STATUS === "proposed" ? `Fixed-price packages. Every price is proposed and awaiting approval (${PROPOSED_NOTE}).` : "Fixed-price packages.",
       mainEntity: {
         "@type": "ItemList",
         itemListElement: offers.map((o, i) => ({ "@type": "ListItem", position: i + 1, name: o.name, url: SITE.url + "/services#" + o.id })),
