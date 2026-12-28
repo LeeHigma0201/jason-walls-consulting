@@ -193,3 +193,16 @@ Read only from Jason's own accounts and CI. Update `lib/proof.ts` and this table
 - Always show the dates. Bing citations fell about 45% in November 2026, so never write "growing" beside the 25.1K.
 - Google and Bing report rounded figures. The page draws 25,100 and 1,790 dots for them.
 - Never claim a ranking from these numbers.
+
+## 10. Claude course certificates (About page, added 2026-12-28)
+Source: "Completion of ..." emails from Anthropic Education (academy-support@anthropic.com) to Jason's ChargeRight Gmail. Update `lib/courses.ts` and this list together.
+- All dated 2026-06-28: Claude Code 101; Claude Code in Action; Introduction to agent skills; Introduction to Claude Cowork; Introduction to Model Context Protocol; Model Context Protocol: Advanced Topics; Claude with Amazon Bedrock; Claude with Google Cloud's Vertex AI; AI Fluency: Framework & Foundations; AI Fluency for Builders; AI Fluency for Small Businesses; AI Capabilities and Limitations. Total 12.
+- Left off: Introduction to subagents (2026-07-27) and Claude Platform 101 (no completion email found). Ask Jason before adding either.
+- Wording: "course certificates from Anthropic". Never "certified", a partner claim, an endorsement or an Anthropic logo.
+
+## 11. Games (Games and Work pages, added 2026-12-28)
+Update `lib/games.ts` and this section together.
+- 26 games on the public hub https://claude.ai/artifact/4kBJvQCAiE5GT8LfLr1aig. All 26 were set to public on 2026-12-28.
+- 2 trade games: Boom Lift (public Artifact) and Don't Trip the Main (evchargeright.com/games/dont-trip-the-main, answered 200 on 2026-12-28). Total 28.
+- Clips are real play: four cut from Jason's game recordings, two filmed from the games themselves on 2026-12-28. Boom Lift says it is "A game, not operator training"; never sell it as training.
+- "Free, no ads" and "for my kids" come from the hub page. Never name a child.

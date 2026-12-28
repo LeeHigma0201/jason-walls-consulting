@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { A } from "@/lib/assets";
+import { CLIPS, GAMES } from "@/lib/games";
 import { WORK } from "@/lib/work";
 import { Closing } from "@/components/dots/Closing";
 import { Job } from "@/components/dots/Job";
@@ -44,6 +47,17 @@ export default function WorkPage() {
         w={bySlug("liveinflorida")} tone="blue" line="A client’s site. Live eight days after I started."
         pics={[{ src: "/dots/client-site.jpg", w: 780, h: 1308, alt: "The client’s real estate site on a phone, showing the areas the agent works, with a photo of the pier at Clearwater." }]}
       />
+      <section className="reel" data-tone="yellow" id="games">
+        <div className="reel-copy">
+          <h2 className="dots-h">And {GAMES.length} games.</h2>
+          <Link href="/games" className="dots-btn">Watch them play</Link>
+        </div>
+        <ul>
+          {CLIPS.map((g) => (
+            <li key={g.key}><Image src={`/games/tile-${g.key}.jpg`} alt={g.name} width={480} height={480} sizes="(min-width:900px) 17vw, 33vw" /></li>
+          ))}
+        </ul>
+      </section>
       <section className="dots-band">
         <h2 className="dots-h">Still in the shop.</h2>
         <div className="faqs">

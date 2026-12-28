@@ -3,6 +3,7 @@ import Image from "next/image";
 import { JsonLd, breadcrumb, aboutJsonLd } from "@/lib/schema";
 import { A, STORE } from "@/lib/assets";
 import { Closing } from "@/components/dots/Closing";
+import { Courses } from "@/components/dots/Courses";
 import { Dates } from "@/components/about/Dates";
 
 export const metadata: Metadata = {
@@ -49,6 +50,7 @@ export default function AboutPage() {
           ))}
         </ul>
       </section>
+      <Courses />
       <section className="shots" data-tone="yellow">
         <h2 className="dots-h">On the job.</h2>
         <ul>
