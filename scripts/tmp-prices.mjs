@@ -4,7 +4,7 @@ const LABEL = /awaiting approval|not yet approved|\bproposed\b/i, PAY = /buy\.st
 const paths = ["/", "/check", "/services", "/work", "/about", "/process", "/faq", "/contact", "/v/a", "/v/b", "/v/c", "/llms.txt", "/sitemap.xml", "/api/agent/v1/catalog", "/api/agent/v1/openapi.json"];
 let label = [], pay = [], bad = [];
 for (const p of paths) {
-  const r = await fetch(base + p), t = await r.text();
+  const r = await fetch(base + p), t = (await r.text()).replaceAll(`"proposed":false`, "");
   if (r.status !== 200) bad.push(`${p} ${r.status}`);
   if (LABEL.test(t)) label.push(`${p}: ${[...t.matchAll(new RegExp(LABEL, "gi"))].length}`);
   if (PAY.test(t)) pay.push(p);
