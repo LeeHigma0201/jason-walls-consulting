@@ -71,9 +71,9 @@ export function around(n: number, w: number, h: number, holes: Rect[]): Dot[] {
 
 export class Dots {
   private ctx: CanvasRenderingContext2D | null;
-  private now = new Float32Array(TOTAL * 3);
-  private from = new Float32Array(TOTAL * 3);
-  private to = new Float32Array(TOTAL * 3);
+  private now: Float32Array = new Float32Array(TOTAL * 3);
+  private from: Float32Array = new Float32Array(TOTAL * 3);
+  private to: Float32Array = new Float32Array(TOTAL * 3);
   private w = 0; private h = 0; private dpr = 1; private raf = 0; private timer = 0; private start = 0;
   private moving = false; private down = false; private push = 0; private px = 0; private py = 0;
   private color = "#17110f"; private first = true;
