@@ -261,7 +261,10 @@ details.fold > :not(summary) { margin-bottom: 16px; }
 .nav-link:hover, .nav-link[aria-current="page"] { border-bottom-color: currentColor; }
 @media (max-width: 819px) { .nav-link:not([href="/services"]) { display: none; } }
 /* ---------- footer ---------- */
-.foot-link { display: block; min-height: 44px; padding: 12px 0; font-size: 15px; color: var(--text-mid); text-decoration: none; }
+.foot-cols { display: grid; gap: 32px 20px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.foot-cols > :first-child { grid-column: 1 / -1; }
+@media (min-width: 820px) { .foot-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } .foot-cols > :first-child { grid-column: auto; } }
+.foot-link { display: block; overflow-wrap: anywhere; min-height: 44px; padding: 12px 0; font-size: 15px; color: var(--text-mid); text-decoration: none; }
 .foot-link:hover { color: var(--text); text-decoration: underline; }
 
 /* ---------- misc ---------- */

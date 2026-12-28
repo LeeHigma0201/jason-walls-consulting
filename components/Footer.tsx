@@ -15,7 +15,7 @@ export function Footer() {
   return (
     <footer style={{ borderTop: "1px solid var(--rule)", padding: "48px 0 40px", marginTop: 32 }}>
       <div className="wrap" style={{ display: "grid", gap: 32 }}>
-        <div style={{ display: "grid", gap: 32, gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+        <div className="foot-cols">
           <div>
             <p style={{ margin: 0, color: "var(--text-mid)", fontSize: 16, maxWidth: "36ch" }}>
               Jason Walls, electrician-founder, IBEW Local 369, {SITE.location}.

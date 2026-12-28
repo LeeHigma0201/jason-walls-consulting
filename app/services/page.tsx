@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { PackageCard } from "@/components/PackageCard";
+import { Packages } from "@/components/dots/Packages";
 import { PriceDots } from "@/components/dots/PriceDots";
-import { CtaCard } from "@/components/ui/CtaCard";
+import { Closing } from "@/components/dots/Closing";
 import { FixesFact, PaymentFacts } from "@/components/services/ServiceFacts";
-import { ONE_TIME_OFFERS, ONGOING_OFFERS, OFFERS, PROPOSED_NOTE } from "@/lib/offers";
+import { ONE_TIME_OFFERS, OFFERS, PROPOSED_NOTE } from "@/lib/offers";
 import { JsonLd, breadcrumb, servicesJsonLd } from "@/lib/schema";
 
 // Lowest one-time price, read from OFFERS at render time (never typed here).
@@ -28,42 +28,21 @@ export default function ServicesPage() {
 
       <section className="dots-band">
         <PriceDots heading="h1" />
-        <p className="dots-lead">Every job starts with a written scope and a fixed quote. The price only changes if you approve a written change order.</p>
+        <p className="dots-lead">The quote is the price. It only changes if you sign off on a change.</p>
       </section>
 
-      <section className="section" style={{ paddingTop: 16, paddingBottom: 48 }}>
-        <div className="wrap narrow stack-lg">
-          <h2 className="display h2" style={{ margin: 0 }}>The four packages.</h2>
-          <div className="stack-lg" style={{ paddingTop: 12 }}>
-            {ONE_TIME_OFFERS.map((o, i) => <PackageCard key={o.id} o={o} delay={i * 60} />)}
-          </div>
-        </div>
+      <section className="dots-band">
+        <h2 className="dots-h">What you get.</h2>
+        <Packages offers={OFFERS} />
       </section>
 
-      <section className="section" style={{ paddingTop: 0, paddingBottom: 48 }}>
-        <div className="wrap narrow stack-lg">
-          <div className="stack">
-            <h2 className="display h2" style={{ margin: 0 }}>After launch.</h2>
-            <FixesFact />
-          </div>
-          <div className="grid-2" style={{ alignItems: "stretch" }}>
-            {ONGOING_OFFERS.map((o, i) => <PackageCard key={o.id} o={o} delay={i * 60} />)}
-          </div>
-        </div>
+      <section className="dots-band facts">
+        <h2 className="dots-h">How you pay.</h2>
+        <PaymentFacts />
+        <FixesFact />
       </section>
 
-      <section className="section" style={{ paddingTop: 0, paddingBottom: 48 }}>
-        <div className="wrap narrow stack">
-          <h2 className="display h2" style={{ margin: 0 }}>How payment works.</h2>
-          <PaymentFacts />
-        </div>
-      </section>
-
-      <section className="section" style={{ paddingTop: 0 }}>
-        <div className="wrap narrow">
-          <CtaCard title="Tell me which package is closest." />
-        </div>
-      </section>
+      <Closing title="Which one is closest?" />
     </>
   );
 }
