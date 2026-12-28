@@ -17,6 +17,15 @@ const APPS = [
   { icon: A.brIcon, name: "BendRight", meta: "$6.99, version 1.2", href: STORE.bendright },
 ];
 
+// Jason's own job photos, sent December 28, 2026. Location data is stripped. No customer names or labels.
+const JOB = [
+  { src: "/photos/job-panel.jpg", alt: "Jason Walls beside an open electrical panel, with new wires hanging out of it." },
+  { src: "/photos/job-smile.jpg", alt: "Jason Walls smiling in a stickered hard hat, under pipes and conduit." },
+  { src: "/photos/job-sky.jpg", alt: "Jason Walls in a hard hat and safety vest against a clear blue sky." },
+  { src: "/photos/job-harness.jpg", alt: "Jason Walls in dark glasses, a hard hat and a harness, below conduit on a wall." },
+  { src: "/photos/job-racks.jpg", alt: "Jason Walls in an orange safety vest, below tall warehouse racks." },
+];
+
 export default function AboutPage() {
   return (
     <>
@@ -37,6 +46,14 @@ export default function AboutPage() {
             <li key={a.name}>
               <a href={a.href} rel="noopener"><Image src={a.icon} alt="" width={68} height={68} /><span><b>{a.name}</b><small>{a.meta}</small></span></a>
             </li>
+          ))}
+        </ul>
+      </section>
+      <section className="shots" data-tone="yellow">
+        <h2 className="dots-h">On the job.</h2>
+        <ul>
+          {JOB.map((p, i) => (
+            <li key={p.src}><Image src={p.src} alt={p.alt} fill sizes={i ? "(min-width:900px) 25vw, 50vw" : "(min-width:900px) 50vw, 100vw"} /></li>
           ))}
         </ul>
       </section>
