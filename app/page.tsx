@@ -3,6 +3,7 @@ import Link from "next/link";
 import { JsonLd, homeJsonLd } from "@/lib/schema";
 import { SITE } from "@/lib/site";
 import { DotsHero } from "@/components/dots/DotsHero";
+import { Sample } from "@/components/dots/Sample";
 import { PriceDots } from "@/components/dots/PriceDots";
 
 export const metadata: Metadata = {
@@ -17,6 +18,7 @@ export default function HomePage() {
     <>
       <JsonLd data={homeJsonLd()} />
       <DotsHero />
+      <Sample />
       <section className="dots-band">
         <PriceDots />
       </section>

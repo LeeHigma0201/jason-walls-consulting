@@ -1,4 +1,4 @@
-import { OFFERS, PROPOSED_NOTE } from "./offers";
+import { OFFERS, PRICING_STATUS, PROPOSED_NOTE } from "./offers";
 
 export type Faq = { q: string; a: string };
 
@@ -7,7 +7,7 @@ const careTier = OFFERS.find((o) => o.id === "care");
 const carePrice = careTier?.priceNum ?? 0;
 
 // Order follows the objections owners raise: price, time, ownership, what if it goes wrong
-// (something happens to me, after launch), then the rest. Any string that contains a price carries the proposed note.
+// (something happens to me, after launch), then the rest. Any string that contains a price carries the proposed note while prices are proposed.
 export const FAQ: Faq[] = [
   {
     q: "Is the price really fixed?",
@@ -27,7 +27,7 @@ export const FAQ: Faq[] = [
   },
   {
     q: "What happens after launch?",
-    a: `Your Business on Claude, MVP and iOS packages include 30 days of fixes. After that, the Care Plan ($${carePrice} a month, ${PROPOSED_NOTE}) watches your hosting, keeps dependencies updated and includes up to three hours of changes a month. If you are already a client, you can also book a day when you need one.`,
+    a: `Your Business on Claude, MVP and iOS packages include 30 days of fixes. After that, the Care Plan ($${carePrice} a month${PRICING_STATUS === "proposed" ? `, ${PROPOSED_NOTE}` : ""}) watches your hosting, keeps dependencies updated and includes up to three hours of changes a month. If you are already a client, you can also book a day when you need one.`,
   },
   {
     q: "What do you need from me?",
