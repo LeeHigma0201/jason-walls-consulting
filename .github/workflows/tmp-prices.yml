@@ -5,7 +5,7 @@ jobs:
   look:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    strategy: { fail-fast: false, matrix: { mode: [after, before, paybuttons] } }
+    strategy: { fail-fast: false, matrix: { mode: [after, before] } }
     env:
       NEXT_PUBLIC_STRIPE_LINK_LAUNCH_SITE: https://buy.stripe.com/test_a
       NEXT_PUBLIC_STRIPE_LINK_BUSINESS_ON_CLAUDE: https://buy.stripe.com/test_b
@@ -31,6 +31,5 @@ jobs:
       - run: |
           npx next start -p 3047 & sleep 5
           cd /tmp/pw && node tmp-prices.mjs ${{ matrix.mode }} 3047
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: { name: "shots-${{ matrix.mode }}", path: /tmp/pw/*.jpg }
+      - if: always()
+        run: cd /tmp/pw && for f in *.jpg; do echo "IMG $f"; base64 -w 4000 $f; echo ENDIMG; done

@@ -10,7 +10,7 @@ for (const p of paths) {
   if (PAY.test(t)) pay.push(p);
 }
 const b = await chromium.launch(), errs = [];
-const page = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+const page = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
 page.on("pageerror", (e) => errs.push(String(e)));
 await page.route(/vercel|_vercel/, (r) => r.abort());
 await page.goto(base + "/services", { waitUntil: "load" }); await page.waitForTimeout(800);
