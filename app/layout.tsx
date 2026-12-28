@@ -24,10 +24,10 @@ export const metadata: Metadata = {
   // title and description, so a shared /services link previews as Prices, not as the home page.
   // Canonical is set per page (the home page sets "/"), so pages without one do not claim "/".
   // The still is app/opengraph-image.png. Apple Messages plays the video; its first frame is the still.
-  // Phones keep an old video by its address, so give a new one a new file name.
+  // Next does not make this address absolute, so it is spelled out. Phones keep an old video by its address, so give a new one a new file name.
   openGraph: {
     type: "website", siteName: SITE.name, locale: "en_US",
-    videos: [{ url: "/og/dots-1.mp4", type: "video/mp4", width: 1200, height: 630 }],
+    videos: [{ url: `${SITE.url}/og/dots-1.mp4`, type: "video/mp4", width: 1200, height: 630 }],
   },
   twitter: { card: "summary_large_image", creator: "@walls_jason1" },
   robots: { index: true, follow: true },
