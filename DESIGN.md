@@ -2,6 +2,17 @@
 
 > Single source of truth for visual identity. Read before every UI change. Update after every UI session. Do not deviate without explicit direction.
 
+## Current look: every dot is real (Jason picked it 2026-12-28)
+
+This section wins over anything older below.
+
+- **Idea**: a real number is a picture made of exactly that many dots. AI citations draw Jason's portrait, Google clicks draw a pointer, passed tests surround the real app. Numbers live in `lib/proof.ts` and must be in `PORTFOLIO-EVIDENCE.md` section 9.
+- **Story order**: developer, SEO and AEO first. Electrician is one line.
+- **Grounds**: coral `#ff6a45` (AI), blue `#1f55ee` (Google), mint `#7fdcae` (code, contact), yellow `#ffd23f` (site check), ink `#17110f` (prices and every other page). Set `data-ground` on the section; the header follows.
+- **Type**: Roboto Slab 800 to 900 for headings and buttons, IBM Plex Sans for the rest. Nothing under 15px on these pages.
+- **Rules**: one idea per screen, few words, pictures or motion or a tap to show skill. Never a round crop of his face. Never copy a reference site's look.
+- **Files**: `app/dots.css`, `components/dots/`.
+
 ## Brand Identity
 
 - **Personality**: Trade-credible, peer-to-peer, work-zone-honest. No agency-luxury.

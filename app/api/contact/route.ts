@@ -4,6 +4,7 @@
 // is lost. Refusals log a status and a reason only; nothing the visitor typed is logged or stored.
 
 import nodemailer from "nodemailer";
+import { ipOf, rateLimit } from "@/lib/rate-limit";
 import { SITE } from "@/lib/site";
 
 export const runtime = "nodejs";
@@ -28,22 +29,8 @@ async function sendResend(apiKey: string, m: Mail) {
   if (!res.ok) throw new Error(`resend ${res.status}`);
 }
 
-// Best-effort per-IP limit. The map lives in one server instance, so this slows a naive script
-// rather than guaranteeing anything; the type, size and honeypot checks below carry the rest.
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
 const MAX_BODY_BYTES = 20_000;
-const hits = new Map<string, number[]>();
-function limited(ip: string): boolean {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (hits.size > 5000) hits.clear();
-  // Refused calls are not counted, so a blocked visitor's window drains while they wait.
-  if (recent.length >= MAX_PER_WINDOW) { hits.set(ip, recent); return true; }
-  recent.push(now);
-  hits.set(ip, recent);
-  return false;
-}
+const limited = rateLimit(5, 10 * 60 * 1000);
 
 // Every refusal is one log line with the status and the reason, never the visitor's text.
 function refuse(status: number, reason: string, extra: Record<string, unknown> = {}) {
@@ -54,8 +41,7 @@ function refuse(status: number, reason: string, extra: Record<string, unknown> =
 export async function POST(req: Request) {
   if (!(req.headers.get("content-type") ?? "").toLowerCase().includes("application/json")) return refuse(415, "json only");
   if (Number(req.headers.get("content-length") ?? 0) > MAX_BODY_BYTES) return refuse(413, "too large");
-  const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
-  if (limited(ip)) return refuse(429, "too many requests");
+  if (limited(ipOf(req))) return refuse(429, "too many requests");
   let body: Payload;
   try {
     const text = await req.text();
@@ -68,8 +54,8 @@ export async function POST(req: Request) {
   const name = clean(body.name, 120);
   const email = clean(body.email, 200);
   const message = clean(body.message, 4000);
-  if (!name || !email || !message || !/^[^@\s,;<>"]+@[^@\s,;<>"]+\.[^@\s,;<>"]+$/.test(email)) {
-    return refuse(400, "name, email and message are required");
+  if (!email || !message || !/^[^@\s,;<>"]+@[^@\s,;<>"]+\.[^@\s,;<>"]+$/.test(email)) {
+    return refuse(400, "email and message are required");
   }
 
   const gmailUser = process.env.GMAIL_USER;
@@ -82,7 +68,7 @@ export async function POST(req: Request) {
   const pkg = clean(body.pkg, 60) || "not sure yet";
   const utm = Object.entries(body.utm ?? {}).map(([k, v]) => `${clean(k, 40)}=${clean(v, 200)}`).join("  ");
   const text = [
-    `Name: ${name}`,
+    name ? `Name: ${name}` : "",
     `Email: ${email}`,
     `Package: ${pkg}`,
     "",
@@ -90,8 +76,8 @@ export async function POST(req: Request) {
     "",
     `Page: ${clean(body.page, 500)}`,
     utm ? `UTM: ${utm}` : "",
-  ].join("\n");
-  const mail: Mail = { to, replyTo: email, subject: `Project: ${pkg} — ${name}`, text };
+  ].join("\n").trim();
+  const mail: Mail = { to, replyTo: email, subject: `Project: ${pkg}, from ${name || email}`, text };
 
   try {
     if (transport === "gmail") await sendGmail(gmailUser!, gmailPass!, mail);

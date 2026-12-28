@@ -14,20 +14,20 @@ const MONTHS = [
   "July", "August", "September", "October", "November", "December",
 ];
 
-// "2026-03" -> "March 2026", "2026-07-10" -> "July 10, 2026". Fixed format, no locale or timezone drift.
+// "2026-03" -> "March", "2026-07-10" -> "July 10" (the heading carries the year). Fixed format, no locale or timezone drift.
 function human(wk: string): string {
-  const [y, m, day] = wk.split("-");
+  const [, m, day] = wk.split("-");
   const month = MONTHS[Number(m) - 1];
-  return day ? `${month} ${Number(day)}, ${y}` : `${month} ${y}`;
+  return day ? `${month} ${Number(day)}` : month;
 }
 
 export function Dates() {
   return (
-    <ol className="timeline sr">
+    <ol className="when">
       {DATES.map((d) => (
         <li key={d.wk}>
-          <time className="wk" dateTime={d.wk}>{human(d.wk)}</time>
-          <strong>{d.title}</strong>
+          <time dateTime={d.wk}>{human(d.wk)}</time>
+          <span>{d.title}</span>
         </li>
       ))}
     </ol>

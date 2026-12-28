@@ -1,6 +1,11 @@
 # Jason Walls
 
-> I'm an electrician in IBEW Local 369 in Louisville, Kentucky, and I build software with Claude Code and a crew of AI agents. I have two apps on the App Store and a web product that takes payments. I build websites, iOS apps, internal tools and AI workflows for trades, local businesses and founders, and I work remotely across the US.
+> I build websites, iOS apps, internal tools and AI workflows that Google and AI can find, with Claude Code and a crew of AI agents. I'm an electrician-founder in Louisville, Kentucky (IBEW Local 369) with two apps on the App Store and a web product that takes payments. I work remotely across the US.
+
+## Proof, from my own product ChargeRight
+- AI answers cited it 25.1K times from August 28 to November 27, 2026 (Bing Webmaster Tools, Copilot and partners).
+- Google search sent it 1.79K clicks from August 30 to November 29, 2026 (Search Console).
+- 1,583 automated tests passed on its December 27, 2026 full run.
 
 ## Prices
 Every job starts with a written scope and a fixed quote, and the quote is the price. Every price below is proposed and not yet approved.
@@ -30,6 +35,7 @@ A free 20-minute call, then a written brief, then a fixed quote. On MVP and iOS 
 - [GitHub](https://github.com/LeeHigma0201)
 
 ## Pages
+- [Free site check](https://jason-walls.vercel.app/check): type a website and see six things Google and AI look for
 - [Prices](https://jason-walls.vercel.app/services): six packages, each marked proposed · awaiting approval
 - [Work](https://jason-walls.vercel.app/work): the apps and sites I have built
 - [Process](https://jason-walls.vercel.app/process): how a job runs, from the first call to launch

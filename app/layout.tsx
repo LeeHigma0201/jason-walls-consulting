@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import "./dots.css";
 
 import { JsonLd, personSchema, websiteSchema } from "@/lib/schema";
 import { SITE } from "@/lib/site";
@@ -12,7 +13,7 @@ import { Reveal } from "@/components/Reveal";
 
 // Self-hosted (latin subsets from Google Fonts, variable files): no third-party font request at runtime.
 const jbm = localFont({ src: "./fonts/JetBrainsMono.woff2", weight: "100 800", variable: "--font-jbm", display: "swap" });
-const slab = localFont({ src: "./fonts/RobotoSlab.woff2", weight: "300 900", variable: "--font-slab", display: "swap" });
+const slab = localFont({ src: "./fonts/RobotoSlab.woff2", weight: "100 900", variable: "--font-slab", display: "swap" });
 const plex = localFont({ src: "./fonts/IBMPlexSans.woff2", weight: "100 700", variable: "--font-plex", display: "swap" });
 
 export const metadata: Metadata = {
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#1f3d74", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#ff6a45", width: "device-width", initialScale: 1 };
 
 // If Reveal has not mounted after 2.5s, show everything (sr-off). When it does mount later, drop sr-off so scroll-in resumes.
 const REVEAL_GATE =
@@ -45,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: REVEAL_GATE }} />
         <script dangerouslySetInnerHTML={{ __html: UTM_CAPTURE }} />
       </head>
-      <body className="has-bottom-nav">
+      <body>
         <a href="#main" className="skip">Skip to content</a>
         <JsonLd data={[personSchema(), websiteSchema()]} />
         <LookPicker />

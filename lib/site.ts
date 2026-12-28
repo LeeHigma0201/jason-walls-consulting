@@ -3,9 +3,9 @@
 export const SITE = {
   name: "Jason Walls",
   url: "https://jason-walls.vercel.app", // no custom domain yet (Vercel project `jason-walls`)
-  tagline: "Software built by an electrician who ships.",
+  tagline: "Apps and sites that get found",
   description:
-    "I'm an electrician in Louisville. I build websites, AI workflows, web apps and iOS apps for trades and small businesses, and I have two apps on the App Store.",
+    "I build websites, web apps, iPhone apps and AI workflows that Google and AI can find. I'm an electrician-founder in Louisville with two apps on the App Store.",
   // Public address, from the environment only. Empty = no address shown; the form is the only route.
   // (hi@jasonwalls.work is not live: the domain is unregistered, so no default is hard-coded.)
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
@@ -18,7 +18,7 @@ export const SITE = {
   appStoreDeveloper: "https://apps.apple.com/us/developer/jason-lloyd-walls/id1855640312",
 };
 
-// Top bar and phone bar share this order. The label is "Prices"; the route stays /services.
+// Top bar order at 820px and up; phones show Prices, and the footer carries every page. The label is "Prices"; the route stays /services.
 export const NAV = [
   { href: "/services", label: "Prices" },
   { href: "/work", label: "Work" },
@@ -26,12 +26,12 @@ export const NAV = [
   { href: "/about", label: "About" },
 ] as const;
 
-// Last item in the top bar. The phone bar's accent "Write" tab points at the same href.
-export const NAV_CTA = { href: "/contact", label: "Free 20-min call" } as const;
+export const NAV_CTA = { href: "/contact", label: "Tell me the job" } as const;
 
 // Footer column 2.
 export const FOOTER_NAV = [
   ...NAV,
+  { href: "/check", label: "Free site check" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
 ] as const;

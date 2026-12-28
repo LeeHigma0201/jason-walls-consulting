@@ -10,20 +10,13 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <section className="section">
-      <div className="wrap narrow">
-        <div className="stack-lg">
-          <div className="stack">
-            <p className="kicker">404</p>
-            <h1 className="display h1">I could not find that page.</h1>
-            <p className="lede">The link may be old, or I may have moved it. These are the places most people are looking for.</p>
-          </div>
-          <div className="actions">
-            <Link href="/services" className="btn btn-primary btn-lg">See the prices</Link>
-            <Link href="/work" className="btn btn-ghost btn-lg">See the work</Link>
-            <Link href="/" className="btn btn-ghost btn-lg">Back to the home page</Link>
-          </div>
-        </div>
+    <section className="dots-page" data-ground="coral">
+      <h1 className="dots-h dots-h-xl">Wrong wire.</h1>
+      <p className="dots-lead">That page isn’t here. The link may be old, or I moved it.</p>
+      <div className="dots-row">
+        <Link href="/" className="dots-btn">Go home</Link>
+        <Link href="/work" className="dots-link">See the work</Link>
+        <Link href="/services" className="dots-link">See the prices</Link>
       </div>
     </section>
   );
