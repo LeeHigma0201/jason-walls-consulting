@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { circuitOf, type OfferTier } from "@/lib/offers";
+import { type OfferTier } from "@/lib/offers";
 import { payLink } from "@/lib/payments";
 import { Price } from "@/components/ui/Price";
 import { Fold } from "@/components/ui/Fold";
@@ -19,10 +19,6 @@ export function PackageCard({ o, compact = false, delay = 0 }: { o: OfferTier; c
           <p className="kicker" style={{ margin: "0 0 8px" }}>{o.duration}</p>
           <h3 className="display h3" style={{ margin: 0 }}>{o.name}</h3>
         </div>
-        <span className="pkg-ckt" aria-hidden="true">
-          <span className="mono">CKT {circuitOf(o.id)}</span>
-          <span className="brk"><span className="brk-handle" /></span>
-        </span>
       </div>
       <Price o={o} />
       <p className="pkg-short">{o.short}</p>

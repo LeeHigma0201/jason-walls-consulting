@@ -180,3 +180,16 @@ Fields (excluded, see §5).
   "Anthropic case study", "Sunday Times" trust item: all replaced in v2.
 - Screenshots: headless Chrome is blocked inside the sandbox (profile socket), so product visuals for
   the site use each product's own public OG image and App Store icons already in `public/apps/`.
+
+## 9. Search, AI and test numbers (home page dots, added 2026-12-28)
+Read only from Jason's own accounts and CI. Update `lib/proof.ts` and this table together.
+
+| Number | What it counts | Window | Source |
+|---|---|---|---|
+| 25.1K | AI citations of evchargeright.com in Copilot and partners. Bing calls it a sample. | 2026-08-28 to 2026-11-27 | Bing Webmaster Tools, AI Performance. Saved read: `~/dev/seo-aeo-lab/baseline/bing-webmaster-2026-11-28.md` |
+| 1.79K | Clicks from Google search to evchargeright.com | 2026-08-30 to 2026-11-29 | Search Console. Saved read: `~/dev/seo-aeo-lab/baseline/gsc-generative-ai-2026-12-01.md` |
+| 1,583 | ChargeRight automated tests passed (8 more are expected failures) | 2026-12-27, evening ET | GitHub Actions run 52199570643, commit 458e68a3 |
+
+- Always show the dates. Bing citations fell about 45% in November 2026, so never write "growing" beside the 25.1K.
+- Google and Bing report rounded figures. The page draws 25,100 and 1,790 dots for them.
+- Never claim a ranking from these numbers.

@@ -1,24 +1,33 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { JsonLd, homeJsonLd } from "@/lib/schema";
-import { HomeRest } from "@/components/home/HomeRest";
-import { HeroPanel } from "@/components/home/heroes/HeroPanel";
-import { LOCKOUT } from "@/components/home/heroes/copy";
+import { SITE } from "@/lib/site";
+import { DotsHero } from "@/components/dots/DotsHero";
+import { PriceDots } from "@/components/dots/PriceDots";
 
 export const metadata: Metadata = {
-  title: { absolute: "Jason Walls · Software built by an electrician who ships" },
-  description:
-    "I'm an electrician in IBEW Local 369 in Louisville. I build websites, AI workflows, web apps and iOS apps, and I have two apps on the App Store.",
+  title: { absolute: "Jason Walls · Apps and sites that get found by Google and AI" },
+  description: SITE.description,
   alternates: { canonical: "/" },
 };
 
-// Hero: option 2 "Panel" in the steel tone, picked by Jason on 2026-10-22 ("I like 2", then
-// "looks good" on the brighter Blue / Steel / Color sheet). The lockout photo moves to the Why section.
+// "Every dot is real": picked by Jason on 2026-12-28. The three numbers live in lib/proof.ts.
 export default function HomePage() {
   return (
     <>
       <JsonLd data={homeJsonLd()} />
-      <HeroPanel tone="steel" />
-      <HomeRest whyPhoto={LOCKOUT} />
+      <DotsHero />
+      <section className="dots-band">
+        <PriceDots />
+      </section>
+      <section className="dots-band">
+        <h2 className="dots-h">I built the app. Then I got it found.</h2>
+        <p className="dots-lead">I’m an electrician-founder in Louisville. I wrote ChargeRight, put it on the App Store and got Google and AI to send people to it.</p>
+        <div className="dots-row">
+          <Link href="/contact" className="dots-btn">Tell me the job</Link>
+          <Link href="/work" className="dots-link">See the work</Link>
+        </div>
+      </section>
     </>
   );
 }

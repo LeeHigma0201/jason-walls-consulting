@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { OFFERS } from "@/lib/offers";
-import { Price } from "@/components/ui/Price";
 import { SITE } from "@/lib/site";
 
 // Posts to /api/contact. If no email provider is configured there, the API answers with
@@ -23,8 +22,8 @@ function readUtm(): Record<string, string> {
 
 const noopSubscribe = () => () => {};
 
-export function ContactForm({ initialPackage = "" }: { initialPackage?: string }) {
-  const [pkg, setPkg] = useState(OFFERS.some((o) => o.id === initialPackage) ? initialPackage : "");
+export function ContactForm({ initialPackage = "", initialSite = "" }: { initialPackage?: string; initialSite?: string }) {
+  const chosen = OFFERS.find((o) => o.id === initialPackage);
   const [state, setState] = useState<"idle" | "sending" | "sent" | "mailto" | "error">("idle");
   const [utm] = useState<Record<string, string>>(() => (typeof window === "undefined" ? {} : readUtm()));
 
@@ -46,9 +45,8 @@ export function ContactForm({ initialPackage = "" }: { initialPackage?: string }
     const fd = new FormData(form);
     if ((fd.get("hp_note") as string)?.length) { setState("sent"); return; } // honeypot: a bot or an autofill gets the normal card, no API call
     const payload = {
-      name: String(fd.get("name") || ""),
       email: String(fd.get("email") || ""),
-      pkg: String(fd.get("pkg") || ""),
+      pkg: chosen?.id ?? "",
       message: String(fd.get("message") || ""),
       utm,
       page: typeof window !== "undefined" ? window.location.href : "",
@@ -59,8 +57,8 @@ export function ContactForm({ initialPackage = "" }: { initialPackage?: string }
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) { setState("sent"); form.reset(); return; }
       if (data.fallback === "mailto" && SITE.email) {
-        const body = `Name: ${payload.name}\nEmail: ${payload.email}\nPackage: ${payload.pkg}\n\n${payload.message}\n\nFrom: ${payload.page}\n${Object.entries(utm).map(([k, v]) => `${k}=${v}`).join(" ")}`;
-        window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(`Project: ${payload.pkg || "not sure yet"} from ${payload.name}`)}&body=${encodeURIComponent(body)}`;
+        const body = `Email: ${payload.email}\nPackage: ${payload.pkg}\n\n${payload.message}\n\nFrom: ${payload.page}\n${Object.entries(utm).map(([k, v]) => `${k}=${v}`).join(" ")}`;
+        window.location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(`Project: ${payload.pkg || "not sure yet"}`)}&body=${encodeURIComponent(body)}`;
         setState("mailto");
         return;
       }
@@ -70,53 +68,33 @@ export function ContactForm({ initialPackage = "" }: { initialPackage?: string }
 
   if (state === "sent") {
     return (
-      <div className="card" role="status" style={{ scrollMarginTop: 96 }}>
-        <p className="kicker" style={{ margin: "0 0 8px" }}>Got it</p>
-        <h2 ref={sentRef} tabIndex={-1} className="display h3" style={{ margin: "0 0 12px", outline: "none" }}>Here is what happens now.</h2>
-        <ol style={{ margin: 0, paddingLeft: 24, listStyle: "decimal", display: "block" }}>
-          <li style={{ marginBottom: 8 }}>I read your message myself and write back with a few times for a 20-minute call.</li>
-          <li style={{ marginBottom: 8 }}>After the call I send a written scope with a fixed price.</li>
-          <li>Nothing starts until you agree to it.</li>
-        </ol>
+      <div role="status" style={{ scrollMarginTop: 96 }}>
+        <h2 ref={sentRef} tabIndex={-1} className="dots-h dots-h-xl" style={{ outline: "none" }}>Got it.</h2>
+        <p className="dots-lead">Next is a free 20-minute call. Then I send a written scope with a fixed price, and nothing starts until you agree to it.</p>
       </div>
     );
   }
 
-  const chosen = OFFERS.find((o) => o.id === pkg);
-
+  const start = chosen ? `${chosen.name}: ` : initialSite ? `Fix ${initialSite}: ` : "";
   return (
-    <form method="post" onSubmit={onSubmit} className="card" style={{ display: "grid", gap: 16 }}>
-      <div className="grid-2">
-        <div><label className="label" htmlFor="name">Your name</label><input className="input" id="name" name="name" required autoComplete="name" /></div>
-        <div><label className="label" htmlFor="email">Email</label><input className="input" id="email" name="email" type="email" required autoComplete="email" /></div>
-      </div>
-      <div>
-        <label className="label" htmlFor="pkg">Closest package</label>
-        <select className="input" id="pkg" name="pkg" value={pkg} onChange={(e) => setPkg(e.target.value)}>
-          <option value="">Not sure yet</option>
-          {OFFERS.filter((o) => o.id !== "day" || initialPackage === "day").map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
-        </select>
-        <div aria-live="polite" style={{ marginTop: 8 }}>{chosen ? <Price o={chosen} /> : null}</div>
-      </div>
-      <div>
-        <label className="label" htmlFor="message" style={{ fontFamily: "var(--font-plex), system-ui, sans-serif", fontSize: 17, lineHeight: 1.4, letterSpacing: 0, textTransform: "none", color: "var(--text)", marginBottom: 8 }}>What do you want built or fixed? A few lines is plenty.</label>
-        <textarea className="input" id="message" name="message" rows={4} required placeholder="The one thing you would pay never to do by hand again is a good place to start." />
-      </div>
+    <form method="post" onSubmit={onSubmit} className="write">
+      <label htmlFor="message" className="vh">What do you need built?</label>
+      <textarea id="message" name="message" className="write-big" rows={4} required maxLength={4000} defaultValue={start} placeholder="What do you need built?" />
+      <label htmlFor="email" className="write-label">Your email</label>
+      <input className="dots-field" id="email" name="email" type="email" required autoComplete="email" maxLength={200} />
       <input type="text" name="hp_note" tabIndex={-1} autoComplete="off" style={{ position: "absolute", left: -9999 }} aria-hidden="true" />
-      <div className="actions">
-        <button className="btn btn-primary btn-lg" type="submit" disabled={!ready || state === "sending"} aria-describedby="form-status">
-          {state === "sending" ? "Sending…" : "Send it"}
-        </button>
-      </div>
-      <p style={{ margin: 0, fontSize: 14, color: "var(--text-mid)" }}>I use this only to reply to you. I don’t share or sell it.</p>
+      <button className="dots-btn" type="submit" disabled={!ready || state === "sending"} aria-describedby="form-status">
+        {state === "sending" ? "Sending" : "Send"}
+      </button>
       <div id="form-status" role="status" aria-live="polite">
         {state === "mailto" && <p style={{ margin: 0 }}>Your mail app should have opened with your message in it. If it did not, write to {SITE.email} and tell me what you wrote here.</p>}
         {state === "error" && (
-          <p style={{ margin: 0, color: "var(--accent-text)" }}>
-            That didn’t send. {SITE.email ? `Email me directly at ${SITE.email}.` : <>Message me on <a className="text-link" href={SITE.x} rel="noopener">X</a> and I will reply from there.</>}
+          <p style={{ margin: 0, fontWeight: 600 }}>
+            That didn’t send. {SITE.email ? `Email me directly at ${SITE.email}.` : <>Message me on <a className="dots-link" href={SITE.x} rel="noopener">X</a> and I will reply from there.</>}
           </p>
         )}
       </div>
+      <p className="write-note">I read every message myself, and I use your email only to reply.</p>
     </form>
   );
 }

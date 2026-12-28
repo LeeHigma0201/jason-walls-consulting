@@ -18,7 +18,7 @@ export function Footer() {
         <div style={{ display: "grid", gap: 32, gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
           <div>
             <p style={{ margin: 0, color: "var(--text-mid)", fontSize: 16, maxWidth: "36ch" }}>
-              Jason Walls, electrician, IBEW Local 369, {SITE.location}.
+              Jason Walls, electrician-founder, IBEW Local 369, {SITE.location}.
             </p>
           </div>
           <nav aria-label="Pages">
