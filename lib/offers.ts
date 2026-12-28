@@ -53,8 +53,8 @@ export const OFFERS: OfferTier[] = [
   {
     id: "business-on-claude",
     name: "Your Business on Claude",
-    priceLabel: "$4,500",
-    priceNum: 4500,
+    priceLabel: "$6,500",
+    priceNum: 6500,
     duration: "2 weeks · fixed price",
     short: "One to three AI workflows that do the paperwork, installed where your crew already works.",
     bestFor: "A small business whose owner does quotes, summaries and replies at night.",
