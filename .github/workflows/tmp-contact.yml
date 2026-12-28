@@ -1,0 +1,25 @@
+name: tmp contact count check (throwaway, never merge)
+on: { push: { branches: [claude/dev-contact-count-check] } }
+permissions: { contents: read }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy: { fail-fast: false, matrix: { mode: [after, before] } }
+    env: { NEXT_PUBLIC_CONTACT_EMAIL: me@example.test, RESEND_API_KEY: not-a-key }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: mkdir -p /tmp/pw && cp scripts/tmp-contact.mjs /tmp/pw/
+      - if: matrix.mode == 'before'
+        run: git checkout -q f078e18
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint && pnpm test && pnpm build
+      - run: cd /tmp/pw && npm init -y >/dev/null && npm i playwright >/dev/null && npx playwright install --with-deps --only-shell chromium >/dev/null
+      - run: |
+          npx next start -p 3047 & sleep 5
+          cd /tmp/pw && node tmp-contact.mjs ${{ matrix.mode }} 3047
