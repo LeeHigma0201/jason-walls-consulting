@@ -17,6 +17,8 @@ for (const kind of ["ok", "fail", "boom", "twice"]) {
   });
   await page.route("**/api/contact", async (r) => { posts.push(1); if (kind === "twice") await new Promise((f) => setTimeout(f, 600)); return r.fulfill({ status: kind === "fail" ? 502 : 200, json: { ok: kind !== "fail" } }); });
   await page.goto(base + "/?utm_source=linkedin&utm_campaign=week_dec28&utm_content=video", { waitUntil: "load" });
+  // Let the counter report the first page before leaving it; a missing report still fails views === 2 below.
+  for (let i = 0; i < 50 && views.length < 1; i++) await page.waitForTimeout(100);
   await page.goto(base + "/contact?package=launch-site", { waitUntil: "load" }); await page.waitForTimeout(1000);
   if (kind === "boom") await page.evaluate(() => { window.va = () => { throw new Error("counter broke"); }; });
   await page.fill("#message", SECRET); await page.fill("#email", MAIL);
@@ -31,7 +33,7 @@ for (const kind of ["ok", "fail", "boom", "twice"]) {
 await b.close();
 console.log(JSON.stringify(out, null, 1));
 const { ok, fail, boom, twice } = out, n = mode === "after" ? 1 : 0;
-const pass = ok.gotIt && ok.posts === 1 && ok.views === 2 && ok.events.length === n && !ok.leaked && !ok.errs.length
+const pass = ok.gotIt && ok.posts === 1 && [ok, fail, boom, twice].every((k) => k.views === 2) && ok.events.length === n && !ok.leaked && !ok.errs.length
   && (!n || (ok.events[0].en === "contact_sent" && ok.events[0].ed.source === "linkedin" && ok.events[0].ed.campaign === "week_dec28" && ok.events[0].ed.package === "launch-site"))
   && fail.said && !fail.gotIt && fail.events.length === 0 && boom.gotIt && !boom.said
   && twice.gotIt && twice.posts === 1 && twice.events.length === n;
