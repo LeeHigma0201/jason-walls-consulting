@@ -16,7 +16,7 @@ jobs:
         with: { node-version: 24 }
       - run: mkdir -p /tmp/pw && cp scripts/tmp-contact.mjs /tmp/pw/
       - if: matrix.mode == 'before'
-        run: git checkout -q f078e18
+        run: git checkout -q 8b3da73
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint && pnpm test && pnpm build
       - run: cd /tmp/pw && npm init -y >/dev/null && npm i playwright >/dev/null && npx playwright install --with-deps --only-shell chromium >/dev/null
