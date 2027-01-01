@@ -206,3 +206,10 @@ Update `lib/games.ts` and this section together.
 - 2 trade games: Boom Lift (public Artifact) and Don't Trip the Main (evchargeright.com/games/dont-trip-the-main, answered 200 on 2026-12-28). Total 28.
 - Clips are real play: four cut from Jason's game recordings, two filmed from the games themselves on 2026-12-28. Boom Lift says it is "A game, not operator training"; never sell it as training.
 - "Free, no ads" and "for my kids" come from the hub page. Never name a child.
+
+## 10. The ChargeRight search work, as shown on /found (added 2027-01-01)
+Checked in the ChargeRight repo (`origin/main`): `src/app/blog` holds 117 `page.tsx` files; `src/components/seo/` holds the JSON-LD
+components; `public/llms.txt`; `src/app/sitemap.ts`; `scripts/indexnow-ping.mjs` (run by hand after deploys);
+`scripts/verify-claims.mjs` fails the build on an unregistered price, statistic or credential. The two dated
+numbers are section 9. Nothing here says which of these caused them, and the site must not either.
+BendRight 1.3 is live (iTunes lookup, 2027-01-01, released 2026-12-31).

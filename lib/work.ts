@@ -36,7 +36,7 @@ export const WORK: Work[] = [
     kicker: "Conduit bending calculator · iOS",
     stage: ["App Store"],
     summary:
-      "Bending math tends to get done on a scrap of conduit with a Sharpie, so I put offsets, saddles and kicks in a phone app. It came out on the App Store on July 15, 2026 and costs $6.99. Version 1.1 added an AR measure, and version 1.2 is on the store now.",
+      "Bending math tends to get done on a scrap of conduit with a Sharpie, so I put offsets, saddles and kicks in a phone app. It came out on the App Store on July 15, 2026 and costs $6.99. Version 1.1 added an AR measure, and version 1.3 is on the store now.",
     links: [{ label: "BendRight on the App Store", href: "https://apps.apple.com/us/app/bendright/id6779847124" }],
     icon: "/screens/br-icon.png",
     featured: true,

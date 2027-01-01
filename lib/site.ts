@@ -30,6 +30,9 @@ export const NAV_CTA = { href: "/contact", label: "Tell me the job" } as const;
 
 // Phone menu only: pages the wide top bar has no room for.
 export const NAV_MORE = [
+  { href: "/websites", label: "Websites for trades" },
+  { href: "/ai-paperwork", label: "AI paperwork" },
+  { href: "/found", label: "Get found" },
   { href: "/games", label: "Games" },
   { href: "/check", label: "Free site check" },
   { href: "/faq", label: "FAQ" },
@@ -38,6 +41,9 @@ export const NAV_MORE = [
 // Footer column 2.
 export const FOOTER_NAV = [
   ...NAV,
+  { href: "/websites", label: "Websites for trades" },
+  { href: "/ai-paperwork", label: "AI paperwork" },
+  { href: "/found", label: "Get found" },
   { href: "/games", label: "Games" },
   { href: "/check", label: "Free site check" },
   { href: "/faq", label: "FAQ" },

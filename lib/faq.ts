@@ -50,6 +50,10 @@ export const FAQ: Faq[] = [
     a: "Yes. The work is remote, and the previews and the walkthrough recordings work anywhere. I'm in Louisville and happy to meet in person around here.",
   },
   {
+    q: "Can you get my business into Google and AI answers?",
+    a: "I can make your pages readable and worth quoting, and show you what Google and Bing report. Nobody can promise that an AI will quote you, and I won't.",
+  },
+  {
     q: "What's not a fit?",
     a: "Big-team enterprise projects, open-ended retainers without a scope, and anything that needs me to invent numbers or claims. If a package isn't right for you, I'll say so on the call.",
   },

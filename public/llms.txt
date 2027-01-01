@@ -7,6 +7,11 @@
 - Google search sent it 1.79K clicks from August 30 to November 29, 2026 (Search Console).
 - 1,583 automated tests passed on its December 27, 2026 full run.
 
+## Services
+- [Websites for electricians and trades](https://jason-walls.vercel.app/websites): up to five pages, live in a week, fixed price.
+- [AI paperwork setup](https://jason-walls.vercel.app/ai-paperwork): estimates, invoices and timesheets, installed where your crew works.
+- [Get found by Google and AI](https://jason-walls.vercel.app/found): what was done for ChargeRight, with dated numbers.
+
 ## Prices
 Every job starts with a written scope and a fixed quote, and the quote is the price.
 - Launch Site: $3,500, 1 week. Up to five pages, a booking or quote form, analytics, on your own domain.
@@ -20,7 +25,7 @@ Payment is 50% to start and 50% at launch. On the MVP and iOS packages it is 40%
 
 ## What I have built
 - [ChargeRight on the App Store](https://apps.apple.com/us/app/chargeright/id6755695416): free, version 4.0.1. A homeowner finds out whether the panel has room for an EV charger before paying for an upgrade. I wrote the NEC Article 220 load calculation engine it runs on. The web version is at [evchargeright.com](https://evchargeright.com).
-- [BendRight on the App Store](https://apps.apple.com/us/app/bendright/id6779847124): $6.99, version 1.2. Offsets, saddles and kicks for conduit bending, with an AR measure.
+- [BendRight on the App Store](https://apps.apple.com/us/app/bendright/id6779847124): $6.99, version 1.3. Offsets, saddles and kicks for conduit bending, with an AR measure.
 - [ZombieWells](https://zombiewells.com): a public site about abandoned, leaking oil wells in the Permian Basin, built with a Texas attorney.
 - [Claude Code mods](https://github.com/LeeHigma0201/claude-code-mods): the mods I published.
 

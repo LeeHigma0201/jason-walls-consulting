@@ -4,6 +4,7 @@ import { SITE } from "./site";
 import { OFFERS, PRICING_STATUS, PROPOSED_NOTE, type OfferTier } from "./offers";
 import { FAQ } from "./faq";
 import { A } from "./assets";
+import type { Topic } from "./topics";
 
 export { SITE };
 
@@ -27,6 +28,7 @@ const PERSON_ID = SITE.url + "/#person";
 const WEBSITE_ID = SITE.url + "/#website";
 const SERVICE_ID = SITE.url + "/#service";
 const sameAs = [SITE.x, SITE.github, SITE.appStoreDeveloper, SITE.linkedin].filter(Boolean);
+const AREA = [{ "@type": "City", name: "Louisville, Kentucky" }, { "@type": "Country", name: "United States" }];
 const address = { "@type": "PostalAddress", addressLocality: "Louisville", addressRegion: "KY", addressCountry: "US" };
 
 const STORE = {
@@ -39,6 +41,7 @@ export const personSchema = () => ({
   "@type": "Person",
   "@id": PERSON_ID,
   name: SITE.name,
+  alternateName: "Jason Lloyd Walls", // the name on the App Store developer page
   jobTitle: ["Software developer", "Electrician"],
   description:
     "Builds websites, web apps, iOS apps and AI workflows that Google and AI can find. Electrician, IBEW Local 369, Louisville, Kentucky, who wrote the NEC Article 220 load calculation engine behind ChargeRight.",
@@ -117,7 +120,7 @@ export const professionalServiceSchema = () => ({
   ...(SITE.email ? { email: SITE.email } : {}),
   description: SITE.description,
   founder: { "@id": PERSON_ID },
-  areaServed: "US",
+  areaServed: AREA,
   address,
   sameAs,
   hasOfferCatalog: {
@@ -137,7 +140,7 @@ export const faqSchema = () => ({
   })),
 });
 
-// Both apps verified via the iTunes lookup API on 2026-12-26 (ChargeRight 4.0.1, BendRight 1.2).
+// Both apps verified via the iTunes lookup API on 2027-01-01 (ChargeRight 4.0.1, BendRight 1.3).
 const chargerightApp = () => ({
   "@type": "MobileApplication",
   name: "ChargeRight",
@@ -154,7 +157,7 @@ const bendrightApp = () => ({
   name: "BendRight",
   operatingSystem: "iOS",
   applicationCategory: "UtilitiesApplication",
-  softwareVersion: "1.2",
+  softwareVersion: "1.3",
   url: STORE.bendright,
   author: { "@id": PERSON_ID },
   offers: { "@type": "Offer", price: "6.99", priceCurrency: "USD" },
@@ -264,3 +267,27 @@ export const contactJsonLd = () => ({
   ...page("ContactPage", "/contact", "Contact"),
   mainEntity: { "@id": PERSON_ID },
 });
+
+// A topic page: the service it describes, plus its questions.
+export const topicJsonLd = (t: Topic) => {
+  const o = OFFERS.find((x) => x.id === t.service.offerId);
+  return [
+    {
+      "@context": CTX,
+      "@type": "Service",
+      "@id": SITE.url + t.path + "#service",
+      url: SITE.url + t.path,
+      name: t.service.name,
+      serviceType: t.service.type,
+      description: t.description,
+      provider: { "@id": PERSON_ID },
+      areaServed: AREA,
+      ...(o ? { offers: offerSchema(o) } : {}),
+    },
+    {
+      "@context": CTX,
+      "@type": "FAQPage",
+      mainEntity: t.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ];
+};

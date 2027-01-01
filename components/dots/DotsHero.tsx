@@ -82,6 +82,7 @@ export function DotsHero() {
           <Link href="/contact" className="dots-btn">Tell me the job</Link>
           <Link href="/check" className="dots-btn dots-btn-line">Check your site</Link>
         </div>
+        <Link href="/services#launch-site" className="dots-link dh-site">No website yet? See the one-week build</Link>
       </div>
     </section>
   );

@@ -5,6 +5,7 @@ import { SITE } from "@/lib/site";
 import { DotsHero } from "@/components/dots/DotsHero";
 import { Sample } from "@/components/dots/Sample";
 import { PriceDots } from "@/components/dots/PriceDots";
+import { TOPICS } from "@/lib/topics";
 
 export const metadata: Metadata = {
   title: { absolute: "Jason Walls · Apps and sites that get found by Google and AI" },
@@ -21,6 +22,14 @@ export default function HomePage() {
       <Sample />
       <section className="dots-band">
         <PriceDots />
+      </section>
+      <section className="dots-band">
+        <h2 className="dots-h">Pick your problem.</h2>
+        <ul className="picks">
+          {TOPICS.map((t) => (
+            <li key={t.path} data-tone={t.ground}><Link href={t.path}>{t.nav}</Link></li>
+          ))}
+        </ul>
       </section>
       <section className="dots-band">
         <h2 className="dots-h">I built the app. Then I got it found.</h2>
