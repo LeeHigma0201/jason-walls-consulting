@@ -48,6 +48,7 @@
 .dh-offer { margin: 0 0 14px; font: 700 21px/1.25 var(--font-plex), system-ui, sans-serif; text-wrap: balance; }
 .dh-go { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .dh-go .dots-btn { min-height: 56px; padding: 0 8px; font-size: 18px; }
+.dh-site { margin: 4px 0 -12px; font-size: 17px; }
 .dh-tabs button[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--bg); }
 @media (min-width: 900px) {
   .dh { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; min-height: clamp(540px, calc(100svh - 64px), 900px); padding: 0 max(32px, calc((100vw - 1136px) / 2)); }
