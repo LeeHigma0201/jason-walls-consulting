@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 
 const APPS = [
   { icon: A.crIcon, name: "ChargeRight", meta: "Free, version 4.0.1", href: STORE.chargeright },
-  { icon: A.brIcon, name: "BendRight", meta: "$6.99, version 1.2", href: STORE.bendright },
+  { icon: A.brIcon, name: "BendRight", meta: "$6.99, version 1.3", href: STORE.bendright },
 ];
 
 // Jason's own job photos, sent December 28, 2026. Location data is stripped. No customer names or labels.

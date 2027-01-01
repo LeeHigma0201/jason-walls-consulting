@@ -304,3 +304,12 @@
   [data-ground], .nav-top, .dh-phone, .dh-phone.in, .pdot, .lamp, .dots-btn { transition: none; }
   .chk-lamps.busy .lamp { animation: none; }
 }
+
+/* Home: one pill per buyer problem. Topic pages: the first screen is not full height. */
+.picks { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 14px; }
+.picks li { border-radius: 52px; }
+.picks a { display: flex; align-items: center; min-height: 88px; padding: 16px 28px; font: 800 24px/1.15 var(--font-slab), Georgia, serif; }
+@media (min-width: 900px) { .picks { grid-template-columns: repeat(3, 1fr); } }
+.topic { min-height: 0; padding-bottom: 44px; }
+.topic .dots-row { grid-auto-flow: row; gap: 10px; }
+.more li + li { margin-top: 6px; }
