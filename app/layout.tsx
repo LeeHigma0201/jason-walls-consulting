@@ -17,6 +17,11 @@ const slab = localFont({ src: "./fonts/RobotoSlab.woff2", weight: "100 900", var
 const plex = localFont({ src: "./fonts/IBMPlexSans.woff2", weight: "100 700", variable: "--font-plex", display: "swap" });
 
 export const metadata: Metadata = {
+  // Proves ownership to Google Search Console and Bing Webmaster Tools. Keep both: removing a tag unverifies the site.
+  verification: {
+    google: "Oq8LOTCjLZYEWlSxiL2cQSuArCTLOuxXm6XxqgCH7sk",
+    other: { "msvalidate.01": "25CD14DFEC8B126883D1EB9FD88A02C0" },
+  },
   metadataBase: new URL(SITE.url),
   title: { default: `${SITE.name} · ${SITE.tagline}`, template: `%s · ${SITE.name}` },
   description: SITE.description,
