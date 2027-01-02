@@ -59,7 +59,7 @@ export const TOPICS: Topic[] = [
       { q: "What happens when the AI can’t read something?", a: "It should stop and ask, not guess. The sample on the home page shows this: one start time is unreadable, so there is no total until you pick." },
       { q: "Do you work with businesses outside Louisville?", a: "Yes. The work is remote. I am in Louisville and happy to meet in person around here." },
     ],
-    more: [{ href: "/services#business-on-claude", label: "See the package" }, { href: "/process", label: "How a job runs" }],
+    more: [{ href: "/ai-paperwork/sample", label: "See a sample job sheet" }, { href: "/services#business-on-claude", label: "See the package" }, { href: "/process", label: "How a job runs" }],
   },
   {
     path: "/found",

@@ -8,6 +8,7 @@ const ROUTES: [string, string][] = [
   ["/", "2027-01-01"],
   ["/websites", "2027-01-01"],
   ["/ai-paperwork", "2027-01-01"],
+  ["/ai-paperwork/sample", "2027-01-01"],
   ["/found", "2027-01-01"],
   ["/check", "2027-01-01"],
   ["/services", "2026-12-28"],
